@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Teacher Dashboard — EduPortal</title>
+  <link rel="stylesheet" href="../stylefolder/global.css">
+</head>
+<body>
+
+<div class="dashboard">
+
+  <!-- HEADER -->
+  <header class="dashboard-header">
+    <div class="header-brand">
+      <div class="header-logo">🌿</div>
+      <span class="header-brand-name">EduPortal</span>
+    </div>
+    <div class="user-info">
+      <div class="user-avatar teacher" id="userAvatar">👨‍🏫</div>
+      <div class="user-details">
+        <h3 id="userName">Teacher</h3>
+        <span id="userDept">Department</span>
+      </div>
+    </div>
+    <div class="header-actions">
+      <button class="logout-btn" onclick="logout()">Sign Out</button>
+    </div>
+  </header>
+
+  <main class="dashboard-content">
+
+    <div class="welcome-section">
+      <h2 id="welcomeTitle">Welcome back!</h2>
+      <p>Manage your class schedule and track your teaching load.</p>
+    </div>
+
+    <!-- STATS -->
+    <div class="stats-grid">
+      <div class="stat-card teacher">
+        <div class="stat-icon">📅</div>
+        <h4>Weekly Classes</h4>
+        <div class="value" id="weeklyClasses">—</div>
+      </div>
+      <div class="stat-card teacher">
+        <div class="stat-icon">📚</div>
+        <h4>Subjects</h4>
+        <div class="value" id="subjectsCount">—</div>
+      </div>
+      <div class="stat-card teacher">
+        <div class="stat-icon">🏢</div>
+        <h4>Department</h4>
+        <div class="value" id="deptName" style="font-size:20px;">—</div>
+      </div>
+      <div class="stat-card teacher">
+        <div class="stat-icon">⏰</div>
+        <h4>Teaching Hours</h4>
+        <div class="value" id="teachingHours">—</div>
+      </div>
+    </div>
+
+    <div class="feature-grid">
+
+      <!-- My Schedule -->
+      <div class="feature-card" style="grid-column:1/-1;">
+        <div class="section-header">
+          <h3>📅 My Class Schedule</h3>
+          <button class="action-btn add-btn" onclick="showAddScheduleForm()">+ Add Schedule</button>
+        </div>
+        <div class="schedule-grid" id="scheduleContainer">
+          <div style="text-align:center;padding:40px;color:var(--text-light);grid-column:1/-1;">Loading…</div>
+        </div>
+      </div>
+
+      <!-- Add Schedule Form (hidden) -->
+      <div class="feature-card" id="addScheduleForm" style="grid-column:1/-1;display:none;">
+        <div class="section-header">
+          <h3>➕ New Class</h3>
+          <button class="close-btn" onclick="hideAddScheduleForm()">&times;</button>
+        </div>
+        <form id="scheduleForm" onsubmit="return handleAddSchedule(event)">
+          <div class="form-row" style="margin-bottom:0;">
+            <div class="form-group">
+              <label>Subject</label>
+              <input type="text" id="scheduleSubject" required placeholder="e.g., Mathematics">
+            </div>
+            <div class="form-group">
+              <label>Day</label>
+              <select id="scheduleDay" required>
+                <option value="">Select Day</option>
+                <option value="Monday">Monday</option><option value="Tuesday">Tuesday</option>
+                <option value="Wednesday">Wednesday</option><option value="Thursday">Thursday</option>
+                <option value="Friday">Friday</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Start Time</label>
+              <input type="time" id="startTime" required>
+            </div>
+            <div class="form-group">
+              <label>End Time</label>
+              <input type="time" id="endTime" required>
+            </div>
+            <div class="form-group">
+              <label>Room</label>
+              <input type="text" id="scheduleRoom" required placeholder="e.g., Room 101">
+            </div>
+          </div>
+          <div style="margin-top:20px;display:flex;gap:10px;justify-content:flex-end;">
+            <button type="button" onclick="hideAddScheduleForm()" style="padding:10px 20px;background:var(--surface-alt);color:var(--text-muted);border:1px solid var(--border);border-radius:var(--radius-sm);cursor:pointer;font-family:'DM Sans',sans-serif;font-weight:500;">Cancel</button>
+            <button type="submit" class="action-btn add-btn" style="padding:10px 24px;">Save Schedule</button>
+          </div>
+        </form>
+      </div>
+
+    </div>
+  </main>
+</div>
+
+<div class="toast-container" id="toastContainer"></div>
+
+<script src="../jvsccript/api.js"></script>
+<script src="../jvsccript/teacher.js"></script>
+</body>
+</html>

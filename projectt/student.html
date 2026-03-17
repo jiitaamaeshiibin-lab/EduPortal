@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Dashboard — EduPortal</title>
+  <link rel="stylesheet" href="../stylefolder/global.css">
+</head>
+<body>
+
+<div class="dashboard">
+
+  <!-- HEADER -->
+  <header class="dashboard-header">
+    <div class="header-brand">
+      <div class="header-logo">🌿</div>
+      <span class="header-brand-name">EduPortal</span>
+    </div>
+    <div class="user-info">
+      <div class="user-avatar student" id="userAvatar">🎓</div>
+      <div class="user-details">
+        <h3 id="userName">Student</h3>
+        <span>Student</span>
+      </div>
+    </div>
+    <div class="header-actions">
+      <button class="logout-btn" onclick="logout()">Sign Out</button>
+    </div>
+  </header>
+
+  <main class="dashboard-content">
+
+    <div class="welcome-section">
+      <h2 id="welcomeTitle">Welcome back!</h2>
+      <p>View teacher availability and class schedules in real time.</p>
+    </div>
+
+    <!-- STATS -->
+    <div class="stats-grid">
+      <div class="stat-card student">
+        <div class="stat-icon">👨‍🏫</div>
+        <h4>Total Teachers</h4>
+        <div class="value" id="totalTeachers">—</div>
+      </div>
+      <div class="stat-card student">
+        <div class="stat-icon">📅</div>
+        <h4>Total Classes</h4>
+        <div class="value" id="totalClasses">—</div>
+      </div>
+      <div class="stat-card student">
+        <div class="stat-icon">🏢</div>
+        <h4>Departments</h4>
+        <div class="value" id="totalDepts">5</div>
+      </div>
+      <div class="stat-card student">
+        <div class="stat-icon">✅</div>
+        <h4>Available Now</h4>
+        <div class="value" id="availableNow">—</div>
+      </div>
+    </div>
+
+    <div class="feature-grid">
+
+      <!-- Teacher Availability -->
+      <div class="feature-card" style="grid-column:1/-1;">
+        <h3>👨‍🏫 Teacher Availability</h3>
+        <div class="availability-list" id="teachersList">
+          <div style="text-align:center;padding:40px;color:var(--text-light);">Loading…</div>
+        </div>
+      </div>
+
+      <!-- Schedules -->
+      <div class="feature-card" style="grid-column:1/-1;">
+        <h3>📅 Class Schedules</h3>
+        <div class="schedule-grid" id="allSchedules">
+          <div style="text-align:center;padding:40px;color:var(--text-light);grid-column:1/-1;">Loading…</div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+</div>
+
+<div class="toast-container" id="toastContainer"></div>
+
+<script src="../jvsccript/api.js"></script>
+<script src="../jvsccript/student.js"></script>
+</body>
+</html>

@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard — EduPortal</title>
+  <link rel="stylesheet" href="../stylefolder/global.css">
+</head>
+<body>
+
+<div class="dashboard">
+
+  <!-- HEADER -->
+  <header class="dashboard-header">
+    <div class="header-brand">
+      <div class="header-logo">🌿</div>
+      <span class="header-brand-name">EduPortal</span>
+    </div>
+    <div class="user-info">
+      <div class="user-avatar admin" id="userAvatar"></div>
+      <div class="user-details">
+        <h3 id="userName">Admin</h3>
+        <span>Administrator</span>
+      </div>
+    </div>
+    <div class="header-actions">
+      <button class="profile-btn" onclick="openProfile()">✏️ Profile</button>
+      <button class="logout-btn"  onclick="logout()">Sign Out</button>
+    </div>
+  </header>
+
+  <!-- MAIN -->
+  <main class="dashboard-content">
+
+    <div class="welcome-section">
+      <h2 id="welcomeTitle">Welcome back!</h2>
+      <p>Manage teachers, students, and class schedules from one place.</p>
+    </div>
+
+    <!-- STATS -->
+    <div class="stats-grid">
+      <div class="stat-card admin">
+        <div class="stat-icon">👨‍🏫</div>
+        <h4>Total Teachers</h4>
+        <div class="value" id="totalTeachers">—</div>
+      </div>
+      <div class="stat-card admin">
+        <div class="stat-icon">🎓</div>
+        <h4>Total Students</h4>
+        <div class="value" id="totalStudents">—</div>
+      </div>
+      <div class="stat-card admin">
+        <div class="stat-icon">📅</div>
+        <h4>Schedules</h4>
+        <div class="value" id="totalSchedules">—</div>
+      </div>
+      <div class="stat-card admin">
+        <div class="stat-icon">🏢</div>
+        <h4>Departments</h4>
+        <div class="value" id="totalDepartments">5</div>
+      </div>
+    </div>
+
+    <!-- FEATURE GRID -->
+    <div class="feature-grid">
+
+      <!-- Teachers -->
+      <div class="feature-card" style="grid-column:1/-1;">
+        <div class="section-header">
+          <h3>👨‍🏫 Teacher Management</h3>
+          <button class="action-btn add-btn" onclick="openTeacherModal()">+ Add Teacher</button>
+        </div>
+        <div class="table-responsive">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Name</th><th>Email</th><th>Department</th><th>Joined</th><th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="teacherTableBody">
+              <tr><td colspan="5" style="text-align:center;padding:32px;color:var(--text-light);">Loading…</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Students -->
+      <div class="feature-card" style="grid-column:1/-1;">
+        <div class="section-header">
+          <h3>🎓 Student Management</h3>
+          <button class="action-btn add-btn" onclick="openStudentModal()">+ Add Student</button>
+        </div>
+        <div class="table-responsive">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Name</th><th>Email</th><th>Student ID</th><th>Department</th><th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="studentTableBody">
+              <tr><td colspan="5" style="text-align:center;padding:32px;color:var(--text-light);">Loading…</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Schedules -->
+      <div class="feature-card" style="grid-column:1/-1;">
+        <div class="section-header">
+          <h3>📅 Schedule Management</h3>
+          <button class="action-btn add-btn" onclick="openScheduleModal()">+ Add Schedule</button>
+        </div>
+        <div class="table-responsive">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Teacher</th><th>Subject</th><th>Day</th><th>Time</th><th>Room</th><th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="scheduleTableBody">
+              <tr><td colspan="6" style="text-align:center;padding:32px;color:var(--text-light);">Loading…</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </div>
+  </main>
+</div>
+
+<!-- PROFILE SIDEBAR -->
+<div class="profile-overlay" id="profileOverlay" onclick="closeProfile()"></div>
+<div class="profile-sidebar" id="profileSidebar">
+  <div class="profile-sidebar-header">
+    <h3>Edit Profile</h3>
+    <button class="close-btn" onclick="closeProfile()" style="background:rgba(255,255,255,.15);color:#fff;">&times;</button>
+  </div>
+  <div class="profile-photo-wrap">
+    <div class="profile-photo-circle" onclick="document.getElementById('photoInput').click()">
+      <img id="profilePhoto" src="" style="display:none;">
+      <span id="profilePhotoPlaceholder">👑</span>
+    </div>
+    <input type="file" id="photoInput" accept="image/*" style="display:none;" onchange="handlePhotoUpload(event)">
+    <small style="color:var(--text-light);font-size:12px;">Click photo to change</small>
+  </div>
+  <div class="profile-body">
+    <form onsubmit="saveProfile(event)">
+      <div class="form-group"><label>Full Name</label><input type="text" id="profileName"></div>
+      <div class="form-group"><label>Email</label><input type="email" id="profileEmail" disabled style="opacity:.6;cursor:not-allowed;"></div>
+      <div class="form-group"><label>Phone</label><input type="text" id="profilePhone" placeholder="+63 9xx xxx xxxx"></div>
+      <div class="form-group"><label>Bio</label><textarea id="profileBio" rows="3" placeholder="Short bio…"></textarea></div>
+      <button type="submit" class="profile-save-btn">Save Changes</button>
+    </form>
+  </div>
+</div>
+
+<!-- TEACHER MODAL -->
+<div class="modal" id="teacherModal">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h3 id="teacherModalTitle">Add Teacher</h3>
+      <button class="close-btn" onclick="closeTeacherModal()">&times;</button>
+    </div>
+    <form id="teacherForm" onsubmit="saveTeacher(event)">
+      <input type="hidden" id="teacherId">
+      <div class="form-group"><label>Full Name</label><input type="text" id="teacherName" required></div>
+      <div class="form-group"><label>Email</label><input type="email" id="teacherEmail" required></div>
+      <div class="form-group">
+        <label>Department</label>
+        <select id="teacherDept" required>
+          <option value="">Select Department</option>
+          <option value="CAF">CAF</option><option value="CCS">CCS</option>
+          <option value="CHM">CHM</option><option value="CCJE">CCJE</option>
+          <option value="COTED">COTED</option>
+        </select>
+      </div>
+      <div class="form-group"><label>Password</label><input type="password" id="teacherPassword" required minlength="6"></div>
+      <button type="submit" class="submit-btn">Save Teacher</button>
+    </form>
+  </div>
+</div>
+
+<!-- STUDENT MODAL -->
+<div class="modal" id="studentModal">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h3 id="studentModalTitle">Add Student</h3>
+      <button class="close-btn" onclick="closeStudentModal()">&times;</button>
+    </div>
+    <form id="studentForm" onsubmit="saveStudent(event)">
+      <input type="hidden" id="studentId">
+      <div class="form-group"><label>Full Name</label><input type="text" id="studentName" required></div>
+      <div class="form-group"><label>Email</label><input type="email" id="studentEmail" required></div>
+      <div class="form-group"><label>Student ID</label><input type="text" id="studentIdNumber" placeholder="e.g., 2024-0001" required></div>
+      <div class="form-group">
+        <label>Department</label>
+        <select id="studentDept" required>
+          <option value="">Select Department</option>
+          <option value="CAF">CAF</option><option value="CCS">CCS</option>
+          <option value="CHM">CHM</option><option value="CCJE">CCJE</option>
+          <option value="COTED">COTED</option>
+        </select>
+      </div>
+      <div class="form-group"><label>Password</label><input type="password" id="studentPassword" required minlength="6"></div>
+      <button type="submit" class="submit-btn">Save Student</button>
+    </form>
+  </div>
+</div>
+
+<!-- SCHEDULE MODAL -->
+<div class="modal" id="scheduleModal">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h3 id="scheduleModalTitle">Add Schedule</h3>
+      <button class="close-btn" onclick="closeScheduleModal()">&times;</button>
+    </div>
+    <form id="scheduleForm" onsubmit="saveSchedule(event)">
+      <input type="hidden" id="scheduleId">
+      <div class="form-group">
+        <label>Teacher</label>
+        <select id="scheduleTeacher" required><option value="">Select Teacher</option></select>
+      </div>
+      <div class="form-group"><label>Subject</label><input type="text" id="scheduleSubject" required placeholder="e.g., Mathematics"></div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Day</label>
+          <select id="scheduleDay" required>
+            <option value="Monday">Monday</option><option value="Tuesday">Tuesday</option>
+            <option value="Wednesday">Wednesday</option><option value="Thursday">Thursday</option>
+            <option value="Friday">Friday</option>
+          </select>
+        </div>
+        <div class="form-group"><label>Room</label><input type="text" id="scheduleRoom" required placeholder="e.g., Room 101"></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label>Start Time</label><input type="time" id="scheduleStart" required></div>
+        <div class="form-group"><label>End Time</label><input type="time" id="scheduleEnd" required></div>
+      </div>
+      <button type="submit" class="submit-btn">Save Schedule</button>
+    </form>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast-container" id="toastContainer"></div>
+
+<script src="../jvsccript/api.js"></script>
+<script src="../jvsccript/admin.js"></script>
+</body>
+</html>
