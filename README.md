@@ -5,29 +5,21 @@ Brief description of your project here.
 ## Installation
 
 ```bash
-npm install
-# or
 pip install -r requirements.txt
 ```
 
 ## Usage
 
 ```bash
-npm start
-# or
-python main.py
+python app.py
 ```
 
 ## Features
 
-- Feature 1
-- Feature 2
-- Feature 3
+- The Admin can manage the schedules, teachers and students
+- The Teacher can manage schedule and the students
+- The Student can view the schedules added
 
-## Contributing
+## Author
 
-Pull requests are welcome.
-
-## License
-
-MIT
+Jetemae H. Flores
